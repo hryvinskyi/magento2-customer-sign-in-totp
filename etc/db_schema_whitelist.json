@@ -1,0 +1,13 @@
+{
+    "hryvinskyi_customer_sign_in_totp": {
+        "column": {
+            "factor_id": true,
+            "secret": true,
+            "last_step": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FK_BBB07424C8209313DD3ACF0EC40C2DB3": true
+        }
+    }
+}

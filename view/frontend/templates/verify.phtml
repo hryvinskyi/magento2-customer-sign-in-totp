@@ -1,0 +1,59 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The authenticator app's form on the second-step page, shown when the waiting customer has an app
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending;
+use Hryvinskyi\CustomerSignInTotp\ViewModel\AuthenticatorApp;
+
+$pending = $block->getData('pending_view_model');
+$app = $block->getData('app_view_model');
+if (!$pending instanceof Pending || !$app instanceof AuthenticatorApp) {
+    return;
+}
+$factors = $pending->getFactorsOfMethod($app->getMethodCode());
+if ($factors === []) {
+    return;
+}
+$factor = $factors[0];
+?>
+<form class="form customer-signin-totp-verify"
+      method="post"
+      action="<?= $escaper->escapeUrl($block->getUrl('customersignin/totp/verify')) ?>">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="factor_id" value="<?= $escaper->escapeHtmlAttr($factor->getFactorId()) ?>">
+    <fieldset class="fieldset">
+        <legend class="legend"><span><?= $escaper->escapeHtml(__('Authenticator app')) ?></span></legend>
+        <div class="field required">
+            <label class="label" for="customer-signin-totp-code">
+                <span><?= $escaper->escapeHtml(__('Code from your authenticator app')) ?></span>
+            </label>
+            <div class="control">
+                <input type="text"
+                       name="code"
+                       id="customer-signin-totp-code"
+                       class="input-text"
+                       inputmode="numeric"
+                       autocomplete="one-time-code"
+                       maxlength="7"
+                       required>
+            </div>
+        </div>
+    </fieldset>
+    <div class="actions-toolbar">
+        <div class="primary">
+            <button type="submit" class="action primary">
+                <span><?= $escaper->escapeHtml(__('Verify')) ?></span>
+            </button>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+{
+    "name": "hryvinskyi/magento2-customer-sign-in-totp",
+    "description": "Authenticator app sign-in method for the customer sign-in suite: a customer turns it on by scanning a QR code with any authenticator app (RFC 6238) and confirming one code, and every later password or e-mail code sign-in then asks for a current code from the app.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "hryvinskyi/magento2-clock": "^1.0",
+        "hryvinskyi/magento2-customer-sign-in": "^1.0",
+        "hryvinskyi/magento2-customer-sign-in-api": "^1.0",
+        "hryvinskyi/magento2-customer-sign-in-frontend": "^1.0",
+        "hryvinskyi/magento2-totp": "^1.0",
+        "magento/framework": "*",
+        "magento/module-config": "*",
+        "magento/module-customer": "*",
+        "magento/module-store": "*"
+    },
+    "require-dev": {
+        "paragonie/constant_time_encoding": "^2.6 || ^3.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\CustomerSignInTotp\\": ""
+        }
+    }
+}

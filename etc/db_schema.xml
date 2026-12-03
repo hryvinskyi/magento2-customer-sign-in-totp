@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="hryvinskyi_customer_sign_in_totp" resource="default" engine="innodb"
+           comment="Authenticator app of each app sign-in factor">
+        <column xsi:type="int" name="factor_id" unsigned="true" nullable="false" identity="false"
+                comment="App factor"/>
+        <column xsi:type="text" name="secret" nullable="false"
+                comment="Shared secret, encrypted with the deployment key"/>
+        <column xsi:type="bigint" name="last_step" unsigned="true" nullable="true" identity="false"
+                comment="Last time step a code was accepted for"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="factor_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FK_BBB07424C8209313DD3ACF0EC40C2DB3"
+                    table="hryvinskyi_customer_sign_in_totp" column="factor_id"
+                    referenceTable="hryvinskyi_customer_sign_in_factor" referenceColumn="factor_id"
+                    onDelete="CASCADE"/>
+    </table>
+</schema>

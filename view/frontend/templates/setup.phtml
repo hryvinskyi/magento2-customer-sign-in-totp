@@ -1,0 +1,77 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The authenticator app's setup: the QR code to scan, the secret to type instead, and the code to confirm
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInTotp\ViewModel\SetupPage;
+
+$setup = $block->getData('view_model');
+if (!$setup instanceof SetupPage) {
+    return;
+}
+$secret = $setup->getSecretInGroups();
+if ($secret === '') {
+    return;
+}
+?>
+<div class="customer-signin-totp-setup">
+    <ol class="customer-signin-totp-steps">
+        <li>
+            <p><?= $escaper->escapeHtml(__('Scan this QR code with the authenticator app on your phone.')) ?></p>
+            <div class="customer-signin-totp-qr">
+                <?= /* @noEscape */ $setup->getQrSvg() ?>
+            </div>
+        </li>
+        <li>
+            <p><?= $escaper->escapeHtml(__('Cannot scan it? Enter this key in the app instead:')) ?></p>
+            <p><code class="customer-signin-totp-secret"><?= $escaper->escapeHtml($secret) ?></code></p>
+        </li>
+        <li>
+            <p><?= $escaper->escapeHtml(__('Enter the 6-digit code the app shows.')) ?></p>
+        </li>
+    </ol>
+
+    <form class="form customer-signin-totp-confirm"
+          method="post"
+          action="<?= $escaper->escapeUrl($block->getUrl('customersignin/totp/confirm')) ?>">
+        <?= $block->getBlockHtml('formkey') ?>
+        <fieldset class="fieldset">
+            <div class="field required">
+                <label class="label" for="customer-signin-totp-setup-code">
+                    <span><?= $escaper->escapeHtml(__('Code from your authenticator app')) ?></span>
+                </label>
+                <div class="control">
+                    <input type="text"
+                           name="code"
+                           id="customer-signin-totp-setup-code"
+                           class="input-text"
+                           inputmode="numeric"
+                           autocomplete="one-time-code"
+                           maxlength="7"
+                           required>
+                </div>
+            </div>
+        </fieldset>
+        <div class="actions-toolbar">
+            <div class="primary">
+                <button type="submit" class="action primary">
+                    <span><?= $escaper->escapeHtml(__('Turn on')) ?></span>
+                </button>
+            </div>
+            <div class="secondary">
+                <a class="action back" href="<?= $escaper->escapeUrl($block->getUrl('customersignin/security')) ?>">
+                    <span><?= $escaper->escapeHtml(__('Back')) ?></span>
+                </a>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,65 @@
+<?php
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+
+/**
+ * The authenticator app's section of the Sign-in & Security page: on since a day, with a form to turn it off, or a
+ * link to set it up
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Hryvinskyi\CustomerSignInFrontend\ViewModel\Security;
+use Hryvinskyi\CustomerSignInTotp\ViewModel\AuthenticatorApp;
+
+$security = $block->getData('security_view_model');
+$app = $block->getData('app_view_model');
+if (!$security instanceof Security || !$app instanceof AuthenticatorApp || !$app->isOffered()) {
+    return;
+}
+$factors = $security->getFactorsOfMethod($app->getMethodCode());
+$factor = $factors[0] ?? null;
+?>
+<div class="block customer-signin-totp">
+    <div class="block-title">
+        <strong><?= $escaper->escapeHtml(__('Authenticator app')) ?></strong>
+    </div>
+    <div class="block-content">
+        <?php if ($factor !== null): ?>
+            <p class="customer-signin-totp-status">
+                <?= $escaper->escapeHtml(__('On since %1', $app->getOnSince($factor))) ?>
+            </p>
+            <form class="form customer-signin-totp-remove"
+                  method="post"
+                  action="<?= $escaper->escapeUrl($security->getRemoveUrl()) ?>">
+                <?= $block->getBlockHtml('formkey') ?>
+                <input type="hidden" name="factor_id" value="<?= $escaper->escapeHtmlAttr($factor->getFactorId()) ?>">
+                <div class="actions-toolbar">
+                    <div class="secondary">
+                        <button type="submit" class="action">
+                            <span><?= $escaper->escapeHtml(__('Turn off')) ?></span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        <?php else: ?>
+            <p class="customer-signin-totp-status">
+                <?= $escaper->escapeHtml(
+                    __('Off. With it on, you enter a code from an app on your phone each time you sign in.')
+                ) ?>
+            </p>
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <a class="action primary"
+                       href="<?= $escaper->escapeUrl($block->getUrl('customersignin/totp/setup')) ?>">
+                        <span><?= $escaper->escapeHtml(__('Set up')) ?></span>
+                    </a>
+                </div>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>
