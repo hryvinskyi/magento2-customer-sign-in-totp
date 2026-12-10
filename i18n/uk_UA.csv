@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Клієнти можуть увімкнути другий крок входу за допомогою застосунку для автентифікації. У клієнтів, які вже ним користуються, код і надалі запитуватиметься, навіть коли цю опцію вимкнено."
 "Name Shown in the App","Назва, що показується в застосунку"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Залиште порожнім, щоб використовувати назву магазину з розділу «Інформація про магазин», а якщо вона теж порожня — домен магазину."
+"Use an authenticator app instead","Натомість використати застосунок для автентифікації"

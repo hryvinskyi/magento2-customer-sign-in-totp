@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Klientai gali įjungti antrąjį prisijungimo žingsnį su autentifikavimo programėle. Klientų, kurie ją jau naudoja, ji vis tiek prašoma, kai ši parinktis išjungta."
 "Name Shown in the App","Programėlėje rodomas pavadinimas"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Palikite tuščią, kad būtų naudojamas parduotuvės pavadinimas iš parduotuvės informacijos arba parduotuvės domenas, jei ir jis tuščias."
+"Use an authenticator app instead","Vietoj to naudoti autentifikavimo programėlę"

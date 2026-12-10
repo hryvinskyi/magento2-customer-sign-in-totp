@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","A vásárlók hitelesítő alkalmazással bekapcsolhatnak egy második bejelentkezési lépést. Akik már használnak ilyet, azoktól akkor is elkérjük, ha ez ki van kapcsolva."
 "Name Shown in the App","Az alkalmazásban megjelenő név"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Hagyja üresen, ha az Áruház adatai között megadott áruháznevet szeretné használni, vagy az áruház domainjét, ha az is üres."
+"Use an authenticator app instead","Inkább hitelesítő alkalmazás használata"

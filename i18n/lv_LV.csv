@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Klienti var ieslēgt otro pierakstīšanās soli ar autentifikatora lietotni. Klientiem, kas to jau izmanto, tā tiek prasīta arī tad, ja šī opcija ir izslēgta."
 "Name Shown in the App","Lietotnē rādītais nosaukums"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Atstājiet tukšu, lai izmantotu veikala nosaukumu no veikala informācijas vai veikala domēnu, ja arī tas ir tukšs."
+"Use an authenticator app instead","Tā vietā izmantot autentifikatora lietotni"

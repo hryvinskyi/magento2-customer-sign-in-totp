@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Kliendid saavad sisse lülitada sisselogimise teise sammu autentimisrakendusega. Kliendilt, kes juba üht kasutab, küsitakse seda ka siis, kui see säte on väljas."
 "Name Shown in the App","Rakenduses näidatav nimi"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Jätke tühjaks, et kasutada jaotise Poe teave poe nime või, kui ka see on tühi, poe domeeni."
+"Use an authenticator app instead","Kasuta selle asemel autentimisrakendust"

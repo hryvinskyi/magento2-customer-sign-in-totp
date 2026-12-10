@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Klienci mogą włączyć drugi krok logowania z aplikacją uwierzytelniającą. Klienci, którzy już jej używają, nadal będą o nią proszeni, gdy ta opcja jest wyłączona."
 "Name Shown in the App","Nazwa wyświetlana w aplikacji"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Zostaw puste, aby użyć nazwy sklepu z sekcji Informacje o sklepie, lub domeny sklepu, gdy ta również jest pusta."
+"Use an authenticator app instead","Użyj zamiast tego aplikacji uwierzytelniającej"

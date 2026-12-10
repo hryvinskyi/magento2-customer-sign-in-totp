@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Klanten kunnen een tweede inlogstap met een authenticator-app inschakelen. Klanten die er al een gebruiken, worden er nog steeds om gevraagd wanneer deze optie uit staat."
 "Name Shown in the App","Naam die in de app wordt getoond"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Laat leeg om de winkelnaam uit de winkelgegevens te gebruiken, of het domein van de winkel als die ook leeg is."
+"Use an authenticator app instead","In plaats daarvan een authenticator-app gebruiken"

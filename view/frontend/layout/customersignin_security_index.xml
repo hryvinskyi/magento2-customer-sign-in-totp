@@ -15,6 +15,7 @@
                    name="customer.signin.security.totp"
                    template="Hryvinskyi_CustomerSignInTotp::security.phtml">
                 <arguments>
+                    <argument name="alternative_label" xsi:type="string" translate="true">Use an authenticator app instead</argument>
                     <argument name="security_view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Security</argument>
                     <argument name="app_view_model" xsi:type="object">Hryvinskyi\CustomerSignInTotp\ViewModel\AuthenticatorApp</argument>
                 </arguments>

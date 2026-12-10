@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Οι πελάτες μπορούν να ενεργοποιήσουν δεύτερο βήμα σύνδεσης με εφαρμογή επαλήθευσης. Οι πελάτες που ήδη χρησιμοποιούν μία ερωτώνται για αυτήν ακόμη και όταν αυτή η επιλογή είναι απενεργοποιημένη."
 "Name Shown in the App","Όνομα που εμφανίζεται στην εφαρμογή"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Αφήστε το κενό για να χρησιμοποιηθεί το όνομα του καταστήματος από τις Πληροφορίες καταστήματος ή το domain του καταστήματος, όταν και αυτό είναι κενό."
+"Use an authenticator app instead","Χρήση εφαρμογής επαλήθευσης αντί γι' αυτό"

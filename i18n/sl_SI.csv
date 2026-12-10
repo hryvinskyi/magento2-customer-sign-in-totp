@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Stranke lahko vklopijo drugi korak prijave z aplikacijo za preverjanje pristnosti. Stranke, ki jo že uporabljajo, jo morajo še vedno vnesti, tudi ko je ta možnost izklopljena."
 "Name Shown in the App","Ime, prikazano v aplikaciji"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Pustite prazno, če želite uporabiti ime trgovine iz Podatkov o trgovini ali domeno trgovine, če je tudi to prazno."
+"Use an authenticator app instead","Namesto tega uporabi aplikacijo za preverjanje pristnosti"

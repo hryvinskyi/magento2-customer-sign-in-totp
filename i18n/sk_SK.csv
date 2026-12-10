@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Zákazníci si môžu zapnúť druhý krok prihlásenia pomocou overovacej aplikácie. Zákazníci, ktorí ju už používajú, ju budú aj naďalej vyžadovať, keď je táto možnosť vypnutá."
 "Name Shown in the App","Názov zobrazený v aplikácii"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Nechajte prázdne, ak chcete použiť názov obchodu z Informácií o obchode, alebo doménu obchodu, ak je aj ten prázdny."
+"Use an authenticator app instead","Použiť namiesto toho overovaciu aplikáciu"

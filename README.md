@@ -93,7 +93,7 @@ Verify on the storefront: sign in as a customer and open **Sign-in & Security**.
 |---|---|
 | Method pool | Item `totp` in the `methods` argument of `Hryvinskyi\CustomerSignIn\Model\MethodPool`, global `etc/di.xml`: `Model\TotpMethod`, roles `Verification` and `Enforcement`. |
 | Storefront route | Added to the route `customersignin` before `Hryvinskyi_CustomerSignInFrontend`: `totp/setup` (GET), `totp/confirm` (POST, `code`), `totp/verify` (POST, `factor_id` and `code`). Every POST carries the form key. |
-| Layout | `customersignin_totp_setup` (the setup page, `cacheable="false"`); `customer.signin.security.totp` in `customer.signin.security.sections`; `customer.signin.verify.totp` in `customer.signin.verify.methods`. |
+| Layout | `customersignin_totp_setup` (the setup page, `cacheable="false"`); `customer.signin.security.totp` in `customer.signin.security.sections`, with the argument `alternative_label` **Use an authenticator app instead**, the words that offer the app while a customer sets up their first second step; `customer.signin.verify.totp` in `customer.signin.verify.methods`. |
 | Table | `hryvinskyi_customer_sign_in_totp`: the encrypted key and the last time step accepted of each app factor, deleted with its factor. |
 
 The package registers no cron job, command or ACL resource.

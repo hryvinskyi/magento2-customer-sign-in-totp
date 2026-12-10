@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Asiakkaat voivat ottaa käyttöön kirjautumisen toisen vaiheen todennussovelluksella. Asiakkailta, jotka jo käyttävät sellaista, kysytään sitä edelleen, vaikka tämä asetus on pois käytöstä."
 "Name Shown in the App","Sovelluksessa näytettävä nimi"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Jätä tyhjäksi, jos haluat käyttää Myymälän tiedot -kohdan myymälän nimeä tai, jos sekin on tyhjä, myymälän verkkotunnusta."
+"Use an authenticator app instead","Käytä sen sijaan todennussovellusta"

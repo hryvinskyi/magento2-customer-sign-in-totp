@@ -2,7 +2,7 @@
     "name": "hryvinskyi/magento2-customer-sign-in-totp",
     "description": "Authenticator app sign-in method for the customer sign-in suite: a customer turns it on by scanning a QR code with any authenticator app (RFC 6238) and confirming one code, and every later password or e-mail code sign-in then asks for a current code from the app.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "authors": [
         {

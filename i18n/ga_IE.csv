@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Is féidir le custaiméirí dara céim sínithe isteach a chur ar siúl le haip fíordheimhnithe. Iarrtar an ceann sin fós ar chustaiméirí a úsáideann ceann cheana nuair atá sé seo as."
 "Name Shown in the App","Ainm a thaispeántar san aip"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Fág folamh chun ainm an stóir as Faisnéis an Stóir a úsáid, nó fearann an stóir nuair atá sé sin folamh freisin."
+"Use an authenticator app instead","Úsáid aip fíordheimhnithe ina ionad sin"

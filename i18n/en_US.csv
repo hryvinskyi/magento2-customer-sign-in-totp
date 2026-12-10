@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off."
 "Name Shown in the App","Name Shown in the App"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Leave empty to use the store name from Store Information, or the store's domain when that is empty too."
+"Use an authenticator app instead","Use an authenticator app instead"

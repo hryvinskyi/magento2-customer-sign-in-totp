@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Kunder kan aktivera ett andra inloggningssteg med en autentiseringsapp. Kunder som redan använder en blir fortfarande tillfrågade om den när det här är av."
 "Name Shown in the App","Namn som visas i appen"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Lämna tomt för att använda butiksnamnet från Butiksinformation, eller butikens domän om även det är tomt."
+"Use an authenticator app instead","Använd en autentiseringsapp i stället"

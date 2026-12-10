@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Clienții pot activa un al doilea pas de autentificare cu o aplicație de autentificare. Clienților care folosesc deja una li se cere în continuare codul când această opțiune este dezactivată."
 "Name Shown in the App","Nume afișat în aplicație"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Lăsați gol pentru a folosi numele magazinului din Informații despre magazin sau domeniul magazinului, dacă și acesta este gol."
+"Use an authenticator app instead","Folosiți în schimb o aplicație de autentificare"

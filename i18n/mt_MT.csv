@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Il-klijenti jistgħu jixegħlu tieni pass ta' dħul b'app ta' awtentikazzjoni. Il-klijenti li diġà jużaw waħda xorta jiġu mitluba biha meta din tkun mitfija."
 "Name Shown in the App","Isem li jintwera fl-app"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Ħalli vojt biex tuża l-isem tal-maħżen minn Informazzjoni dwar il-maħżen, jew id-dominju tal-maħżen meta dak ukoll ikun vojt."
+"Use an authenticator app instead","Uża app ta' awtentikazzjoni minflok"

@@ -22,3 +22,4 @@
 "Customers can turn on a second sign-in step with an authenticator app. Customers who already use one are still asked for it when this is off.","Клиентите могат да включат втора стъпка при влизане с приложение за удостоверяване. Клиентите, които вече използват такова, пак се питат за него, когато опцията е изключена."
 "Name Shown in the App","Име, показвано в приложението"
 "Leave empty to use the store name from Store Information, or the store's domain when that is empty too.","Оставете празно, за да се използва името на магазина от „Информация за магазина“, или домейнът на магазина, ако и то е празно."
+"Use an authenticator app instead","Използвайте приложение за удостоверяване вместо това"
