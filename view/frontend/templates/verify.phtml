@@ -6,7 +6,9 @@
  */
 
 /**
- * The authenticator app's form on the second-step page, shown when the waiting customer has an app
+ * The authenticator app's panel of the second-step page, shown when the waiting customer has an app
+ *
+ * One field takes the whole code, typed or pasted; the field keeps a space typed in its middle, which the check drops.
  *
  * @var \Magento\Framework\View\Element\Template $block
  * @var \Magento\Framework\Escaper $escaper
@@ -31,19 +33,25 @@ $factor = $factors[0];
       action="<?= $escaper->escapeUrl($block->getUrl('customersignin/totp/verify')) ?>">
     <?= $block->getBlockHtml('formkey') ?>
     <input type="hidden" name="factor_id" value="<?= $escaper->escapeHtmlAttr($factor->getFactorId()) ?>">
+    <h1 class="customer-signin-verify-title"><?= $escaper->escapeHtml(__('Two-step verification')) ?></h1>
+    <p class="customer-signin-verify-intro">
+        <?= $escaper->escapeHtml(__(
+            'Open the authenticator app linked to your account and enter the 6-digit code displayed.'
+        )) ?>
+    </p>
     <fieldset class="fieldset">
-        <legend class="legend"><span><?= $escaper->escapeHtml(__('Authenticator app')) ?></span></legend>
         <div class="field required">
             <label class="label" for="customer-signin-totp-code">
-                <span><?= $escaper->escapeHtml(__('Code from your authenticator app')) ?></span>
+                <span><?= $escaper->escapeHtml(__('Verification code')) ?></span>
             </label>
             <div class="control">
                 <input type="text"
                        name="code"
                        id="customer-signin-totp-code"
-                       class="input-text"
+                       class="input-text customer-signin-code"
                        inputmode="numeric"
                        autocomplete="one-time-code"
+                       placeholder="000000"
                        maxlength="7"
                        required>
             </div>
@@ -52,7 +60,7 @@ $factor = $factors[0];
     <div class="actions-toolbar">
         <div class="primary">
             <button type="submit" class="action primary">
-                <span><?= $escaper->escapeHtml(__('Verify')) ?></span>
+                <span><?= $escaper->escapeHtml(__('Verify and sign in')) ?></span>
             </button>
         </div>
     </div>

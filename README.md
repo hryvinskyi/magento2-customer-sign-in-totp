@@ -20,7 +20,7 @@ Opening **Set up** and clicking **Turn on** need a recent sign-in (`hryvinskyi/m
 
 ### Sign in with the app
 
-After the password or the email code, the **Finish signing in** page shows an **Authenticator app** part with the field **Code from your authenticator app** and the button **Verify**. The current code finishes the sign-in. Each code works once. A customer without the phone uses a recovery code on the same page.
+After the password or the email code, the **Two-step verification** page shows the authenticator app's panel: `Open the authenticator app linked to your account and enter the 6-digit code displayed.`, the field **Verification code** and the button **Verify and sign in**. The field takes the code typed or pasted, with or without a space in the middle, and Enter sends it. The current code finishes the sign-in. Each code works once. When the customer also has a passkey, the page opens on the passkey's panel. Under it, **Can't access your authenticator app?** leads to the customer's other ways, such as **Use a recovery code instead**; from another panel, **Use authenticator app instead** comes back to this one.
 
 ### Turn the app off
 
@@ -34,9 +34,9 @@ While the app is on, the section reads `On since <date>` with the button **Turn 
 | `Setting up took too long. Scan the new QR code and enter the code it shows.` | More than 10 minutes passed since the setup page was first shown. The page shows a new QR code. |
 | `You already use an authenticator app.` | A second app for the same customer. A customer has one app at most. |
 | `The authenticator app is not available.` | **Set up** while the app is switched off for the website. |
-| `Enter the code from your authenticator app.` | **Verify** with an empty field on **Finish signing in**. |
+| `Enter the code from your authenticator app.` | **Verify and sign in** with an empty field on **Two-step verification**. |
 
-A wrong code on **Finish signing in** shows that page's own messages, listed in the README of `hryvinskyi/magento2-customer-sign-in-frontend`.
+A wrong code on **Two-step verification** shows that page's own messages, listed in the README of `hryvinskyi/magento2-customer-sign-in-frontend`.
 
 ## Configuration
 
@@ -49,12 +49,12 @@ A wrong code on **Finish signing in** shows that page's own messages, listed in 
 
 ### When it is switched off
 
-On that website **Sign-in & Security** shows no **Authenticator app** section, and **Set up** is refused. A customer who already uses the app is still asked for its code on **Finish signing in**, and it still works. They cannot see or turn off the app on **Sign-in & Security** while it is switched off: an admin removes it on the customer's **Sign-in methods** tab (`hryvinskyi/magento2-customer-sign-in-admin-ui`).
+On that website **Sign-in & Security** shows no **Authenticator app** section, and **Set up** is refused. A customer who already uses the app is still asked for its code on **Two-step verification**, and it still works. They cannot see or turn off the app on **Sign-in & Security** while it is switched off: an admin removes it on the customer's **Sign-in methods** tab (`hryvinskyi/magento2-customer-sign-in-admin-ui`).
 
 ## Security behaviour
 
 - **Codes.** Six digits. A code passes when the app shows it now or one time step before or after. A code that was accepted once, for turning the app on or for a sign-in, is refused after that.
-- **Wrong codes.** The attempts and the hourly limit of **Finish signing in** apply (**Second Step Attempts**, **Wrong Second Step Entries per Hour** under **Sign-in Methods** > **General**).
+- **Wrong codes.** The attempts and the hourly limit of **Two-step verification** apply (**Second Step Attempts**, **Wrong Second Step Entries per Hour** under **Sign-in Methods** > **General**).
 - **The key.** The app's key is stored encrypted with the store's encryption key. A key that the store can no longer decrypt fails like a wrong code: if the encryption key changes without re-encrypting this table, customers who use the app finish with a recovery code, or an admin removes the app.
 - **Setup.** A setup lasts 10 minutes from the first view of the setup page, for the customer it was made for. Reloading the page shows the same QR code and does not extend it.
 
@@ -63,13 +63,13 @@ On that website **Sign-in & Security** shows no **Authenticator app** section, a
 - **One app per customer is enforced in the application code, not by a database constraint.** Two setups confirmed for one customer at the same moment could both pass.
 - **The phone's clock must be right.** An app whose clock is more than one time step off shows codes the store refuses.
 - **Only the password sign-in and the email code ask for the app.** A module that signs a customer in without the platform's password check opens the session with no second step. Customer tokens of the REST and GraphQL APIs are refused for a customer with the app on (see `hryvinskyi/magento2-customer-sign-in`).
-- **Hyvä themes are not supported.** The section, the setup page and the second-step part are Luma templates.
+- **Hyvä themes are not supported.** The section, the setup page and the second-step panel are Luma templates.
 
 ## Requirements
 
 - Magento Open Source or Adobe Commerce 2.4.x with a Luma-based theme. The suite is built and tested on 2.4.9.
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-customer-sign-in-api`, `-customer-sign-in` and `-customer-sign-in-frontend` ^1.0, `hryvinskyi/magento2-totp` ^1.0 and `hryvinskyi/magento2-clock` ^1.0.
+- `hryvinskyi/magento2-customer-sign-in-api` and `-customer-sign-in` ^1.0, `-customer-sign-in-frontend` ^1.2, `hryvinskyi/magento2-totp` ^1.0 and `hryvinskyi/magento2-clock` ^1.0.
 - The platform's Config, Customer and Store modules.
 
 ## Installation
@@ -85,7 +85,7 @@ bin/magento setup:static-content:deploy -f  # production mode only
 bin/magento cache:flush
 ```
 
-Verify on the storefront: sign in as a customer and open **Sign-in & Security**. The **Authenticator app** section shows **Set up**. Turn the app on, sign out, and sign in with the password: **Finish signing in** asks for the app's code.
+Verify on the storefront: sign in as a customer and open **Sign-in & Security**. The **Authenticator app** section shows **Set up**. Turn the app on, sign out, and sign in with the password: **Two-step verification** asks for the app's code.
 
 ## Registrations
 
@@ -93,7 +93,7 @@ Verify on the storefront: sign in as a customer and open **Sign-in & Security**.
 |---|---|
 | Method pool | Item `totp` in the `methods` argument of `Hryvinskyi\CustomerSignIn\Model\MethodPool`, global `etc/di.xml`: `Model\TotpMethod`, roles `Verification` and `Enforcement`. |
 | Storefront route | Added to the route `customersignin` before `Hryvinskyi_CustomerSignInFrontend`: `totp/setup` (GET), `totp/confirm` (POST, `code`), `totp/verify` (POST, `factor_id` and `code`). Every POST carries the form key. |
-| Layout | `customersignin_totp_setup` (the setup page, `cacheable="false"`); `customer.signin.security.totp` in `customer.signin.security.sections`, with the argument `alternative_label` **Use an authenticator app instead**, the words that offer the app while a customer sets up their first second step; `customer.signin.verify.totp` in `customer.signin.verify.methods`. |
+| Layout | `customersignin_totp_setup` (the setup page, `cacheable="false"`); `customer.signin.security.totp` in `customer.signin.security.sections`; `customer.signin.verify.totp` in `customer.signin.verify.methods`, with the panel arguments `panel_code` `authenticator-app`, `switch_label` **Use authenticator app instead** and `fallback_prompt` **Can't access your authenticator app?**. |
 | Table | `hryvinskyi_customer_sign_in_totp`: the encrypted key and the last time step accepted of each app factor, deleted with its factor. |
 
 The package registers no cron job, command or ACL resource.
@@ -112,7 +112,7 @@ The method joins the engine's pool from the global `etc/di.xml`, keyed by its co
 </type>
 ```
 
-`TotpMethod` implements `Hryvinskyi\CustomerSignInApi\Api\SignInMethodInterface`: code `totp`, label `Authenticator app`, roles `[SignInRole::Verification, SignInRole::Enforcement]`, switched on per website by `customer_sign_in/totp/enabled`. The `Enforcement` role makes the second step due for every later sign-in of a customer who has the app, and the engine creates the recovery codes with the first such factor. The account section, the setup controller and the second-step part use the containers, view models and responders of `hryvinskyi/magento2-customer-sign-in-frontend`.
+`TotpMethod` implements `Hryvinskyi\CustomerSignInApi\Api\SignInMethodInterface`: code `totp`, label `Authenticator app`, roles `[SignInRole::Verification, SignInRole::Enforcement]`, switched on per website by `customer_sign_in/totp/enabled`. The `Enforcement` role makes the second step due for every later sign-in of a customer who has the app, and the engine creates the recovery codes with the first such factor. The account section, the setup controller and the second-step panel use the containers, view models and responders of `hryvinskyi/magento2-customer-sign-in-frontend`.
 
 ## Tests
 

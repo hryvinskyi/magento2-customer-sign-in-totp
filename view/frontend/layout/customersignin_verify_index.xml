@@ -10,13 +10,18 @@
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
         <referenceContainer name="customer.signin.verify.methods">
-            <!-- Shown whenever the waiting customer has an app, switched off for the website or not -->
+            <!-- Shown whenever the waiting customer has an app, switched off for the website or not. After a
+                 passkey, before a text message -->
             <block class="Magento\Framework\View\Element\Template"
                    name="customer.signin.verify.totp"
                    template="Hryvinskyi_CustomerSignInTotp::verify.phtml">
                 <arguments>
                     <argument name="pending_view_model" xsi:type="object">Hryvinskyi\CustomerSignInFrontend\ViewModel\Pending</argument>
                     <argument name="app_view_model" xsi:type="object">Hryvinskyi\CustomerSignInTotp\ViewModel\AuthenticatorApp</argument>
+                    <argument name="panel_code" xsi:type="string">authenticator-app</argument>
+                    <argument name="sort_order" xsi:type="number">20</argument>
+                    <argument name="switch_label" xsi:type="string" translate="true">Use authenticator app instead</argument>
+                    <argument name="fallback_prompt" xsi:type="string" translate="true">Can't access your authenticator app?</argument>
                 </arguments>
             </block>
         </referenceContainer>
